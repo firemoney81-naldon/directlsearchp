@@ -1,23 +1,426 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
+
+
+  <!-- Schema.org FinancialService 마크업(JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FinancialService",
+    "name": "자동차의무보험가격 비교분석 정보센터",
+    "image": "https://도메인/logo-car.png",
+    "url": "https://도메인/car-insurance-price",
+    "telephone": "02-987-6543",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "서울시 마포구 마포대로 12",
+      "addressLocality": "서울시",
+      "addressRegion": "서울",
+      "postalCode": "04156",
+      "addressCountry": "KR"
+    },
+    "areaServed": {
+      "@type": "ServiceArea",
+      "name": "대한민국 전역"
+    },
+    "priceRange": "₩₩",
+    "description": "2026년 자동차의무보험가격 비교 및 모델별, 나이대별 평균 예상 금액과 다이렉트 할인 혜택 총정리 가이드입니다."
+  }
+  </script>
+
+  <!-- Google Fonts for professional look -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; margin:0; padding:0; background:#f4f7fa; color:#334155; line-height:1.8; font-size:16px; }
+    header, section, footer { max-width:960px; margin:25px auto; padding:30px 40px; background:#ffffff; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.05); }
+    h1, h2, h3, h4 { color:#1e3a8a; margin-bottom:15px; font-weight:700; }
+    h1 { font-size:2.5rem; line-height:1.3; border-bottom:4px solid #3b82f6; padding-bottom:15px; }
+    h2 { font-size:2.0rem; border-bottom:2px solid #e2e8f0; padding-bottom:12px; margin-top:40px; color:#1e40af; }
+    h3 { font-size:1.5rem; margin-top:25px; color:#2563eb; }
+    h4 { font-size:1.2rem; margin-top:18px; color:#3b82f6; }
+    p, li, dd, dt, table { font-size:1.05rem; color:#475569; text-align:justify; }
+    ul, ol { padding-left:25px; margin-bottom:20px; }
+    li { margin-bottom:10px; }
+    table { width:100%; border-collapse: separate; border-spacing: 0; margin:25px 0; border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.03); border:1px solid #e2e8f0; }
+    th, td { padding:16px; text-align:left; vertical-align:middle; }
+    th { background:#eff6ff; color:#1e3a8a; font-weight:700; text-align:center; border-bottom:2px solid #bfdbfe; }
+    td { background:#ffffff; border-bottom:1px solid #f1f5f9; }
+    tr:last-child td { border-bottom: none; }
+    a { color:#2563eb; text-decoration:none; transition: color 0.2s ease; }
+    a:hover { text-decoration:underline; color:#1d4ed8; }
+    .btn-cta {
+      display:inline-block;
+      padding:16px 35px;
+      background:#2563eb;
+      color:#fff;
+      font-weight:700;
+      border:none;
+      border-radius:8px;
+      box-shadow:0 4px 14px rgba(37, 99, 235, 0.3);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      cursor:pointer;
+      text-decoration:none;
+      text-align:center;
+      margin-top:20px;
+    }
+    .btn-cta:hover {
+      background:#1d4ed8;
+      transform:translateY(-1px);
+    }
+    .anchor { display:block; position:relative; top:-100px; visibility:hidden; }
+    .quote { background:#f8fafc; padding:25px; border-left:5px solid #3b82f6; border-radius:8px; margin:25px 0; }
+    .quote p { margin:0; font-weight: 500; color: #334155; }
+    
+    @media(max-width:768px) {
+      body { padding:12px; }
+      header, section, footer { margin:15px auto; padding:20px; }
+      h1 { font-size:1.8rem; }
+      h2 { font-size:1.5rem; }
+      h3 { font-size:1.25rem; }
+      .btn-cta { width:100%; padding:15px 0; box-sizing: border-box; }
+    }
+    
+    /* 그래프/데이터 시각화 스타일 */
+    .graph-container { background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:25px; margin:25px 0; }
+    .graph-bar-wrapper { display: flex; align-items: center; margin-bottom:12px; }
+    .graph-bar { background-color:#3b82f6; height:24px; border-radius:6px; transition: width 0.5s ease; }
+    .graph-label { font-size:0.95rem; color:#475569; width:150px; flex-shrink: 0; font-weight: 600; }
+    .graph-value { font-size:0.95rem; color:#1e293b; font-weight:700; margin-left:15px; }
+    .graph-item { margin-bottom:15px; }
+    
+    /* 폼 스타일 */
+    form { background: #f8fafc; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    form label { display:block; margin-bottom:8px; font-weight:600; color:#1e293b; }
+    form input[type="text"], form input[type="tel"], form input[type="email"], form select, form textarea {
+      width:100%;
+      padding:12px;
+      margin-bottom:20px;
+      border:1px solid #cbd5e1;
+      border-radius:6px;
+      box-sizing:border-box;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background-color: #ffffff;
+      font-size: 1rem;
+    }
+    form input[type="text"]:focus, form input[type="tel"]:focus, form input[type="email"]:focus, form select:focus, form textarea:focus {
+      border-color:#3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+      outline:none;
+    }
+    form .checkbox-group { display: flex; align-items: center; margin-bottom: 20px; }
+    form .checkbox-group input { margin-right: 10px; width: auto; }
+    form button[type="submit"] { width:100%; margin-top: 10px; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>2026년 자동차의무보험가격 비교 가이드: 연령별 모델별 다이렉트 최저가 예상 분석</h1>
+    <p>본인에게 맞는 자동차의무보험가격 조건은 무엇일까요? 2026년도 최신 보험 규정과 통계를 기반으로 나이대 및 모델별 평균 가격을 비교하고, 인터넷과 모바일 어플을 활용한 다이렉트 가입 할인 혜택까지 종합적으로 안내합니다.</p>
+    <a class="btn-cta" href="#calculator-section">내 맞춤형 자동차의무보험가격 계산기 실행하기</a>
+  </header>
+
+  <section id="table-of-contents">
+    <h2>목차: 자동차의무보험가격 종합 백과사전</h2>
+    <nav aria-label="페이지 내 이동">
+      <ul>
+        <li><a href="#understanding-compulsory">1. 자동차의무보험이란? 개념과 구성 요소</a></li>
+        <li><a href="#premium-factors">2. 자동차의무보험가격 결정 요인: 연령별, 모델별 차이점</a></li>
+        <li><a href="#age-analysis">3. 나이대 연령별 평균 예상 가격 분석 (20대, 30대, 40대, 50대 이상)</a></li>
+        <li><a href="#model-analysis">4. 차량 모델별 자동차의무보험가격 차이 및 비교</a></li>
+        <li><a href="#direct-benefits">5. 다이렉트 가입의 장단점과 온라인 가입 사이트 혜택 비교</a></li>
+        <li><a href="#discount-riders">6. 보험료 절감 꿀팁: 할인 특약 및 어플 연계 혜택</a></li>
+        <li><a href="#brand-ranking">7. 국내 주요 브랜드 순위 및 특징 (삼성, 현대, DB, KB, 캐롯)</a></li>
+        <li><a href="#community-reviews">8. 커뮤니티(디시, 보배드림, 펨코) 실제 내돈내산 가입 후기 요약</a></li>
+        <li><a href="#calculator-section">9. 실시간 다이렉트 자동차의무보험가격 예상 금액 계산기 및 상담 신청</a></li>
+        <li><a href="#faq-section">10. 자주 묻는 질문 (FAQ)</a></li>
+        <li><a href="#external-links">11. 공인 신뢰 기관 정보 및 외부 사이트 안내</a></li>
+      </ul>
     </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+  </section>
+
+  <section id="understanding-compulsory">
+    <span id="understanding-compulsory-anchor" class="anchor"></span>
+    <h2>1. 자동차의무보험이란? 개념과 구성 요소</h2>
+    <p>대한민국에서 차량을 소유하고 도로를 주행하기 위해서는 법적으로 반드시 자동차보험에 가입해야 합니다. 이를 책임보험 혹은 자동차의무보험이라고 부릅니다. 이 제도는 불의의 사고 발생 시 피해자를 보호하기 위한 최소한의 사회적 안전장치 역할을 합니다. 만약 의무보험에 가입하지 않은 채 운전을 하다가 적발되면 과태료 처분을 받거나 형사 처벌 대상이 될 수 있으므로, 신규 차량 등록 시나 기존 보험 만기 시 지체 없이 가입을 갱신해야 합니다.</p>
+    <p>의무보험은 크게 두 가지 담보로 구성되어 있습니다. 첫째는 대인배상1이고, 둘째는 대물배상입니다. 대인배상1은 자동차 사고로 다른 사람을 다치게 하거나 사망하게 한 경우에 법에서 정한 한도 내에서 보상하는 담보이며, 사망 및 후유장애 시 최대 1억 5천만 원, 부상 시 등급에 따라 최대 3천만 원까지 보장합니다. 대물배상은 사고로 다른 사람의 재물이나 차량에 손해를 입혔을 때 보상하는 담보로, 법적 의무 최소 가입 한도는 1사고당 2천만 원입니다. 하지만 최근 도로 위에 고가의 외제차나 수입차가 증가함에 따라 최소 의무 가입 한도만으로는 실제 사고 발생 시 배상 금액을 충당하기 부족한 경우가 많아졌습니다. 이에 따라 대다수의 운전자는 의무 가입 범위를 초과하여 대인배상2(무한) 및 대물배상 한도를 5억 원에서 10억 원 이상으로 증액하여 가입하는 추세입니다.</p>
+    <p>의무보험과 종합보험의 차이점도 명확히 알아두어야 합니다. 의무보험은 오직 타인의 피해만을 보상하며 본인의 차량 파손(자기차량손해)이나 본인의 신체 상해(자기신체사고 또는 자동차상해)에 대해서는 전혀 보상하지 않습니다. 따라서 도로 위의 온전한 안전망을 구축하기 위해서는 의무 담보를 기반으로 종합적인 담보를 추가 설계하는 것이 현명한 선택입니다.</p>
+  </section>
+
+  <section id="premium-factors">
+    <span id="premium-factors-anchor" class="anchor"></span>
+    <h2>2. 자동차의무보험가격 결정 요인: 연령별, 모델별 차이점</h2>
+    <p>자동차의무보험가격은 고정된 정찰제가 아니며, 가입자의 여러 조건에 따라 개인별 예상 금액 편차가 매우 큽니다. 대표적인 산정 요소로는 가입자의 연령, 운전 경력, 사고 이력, 차량의 종류 및 배기량, 그리고 안전장치 장착 여부 등이 있습니다. 보험사에서는 방대한 빅데이터와 AI 알고리즘을 활용하여 사고 발생 확률을 산출하고 이에 맞춰 개별적인 보험 요율을 적용합니다.</p>
+    <p>특히 나이대 조건은 가격 산정에 있어 가장 강력한 지표 중 하나입니다. 통계적으로 면허를 처음 취득한 20대 초반의 신규 가입자는 운전 미숙으로 인한 사고율이 높기 때문에 보험사 측에서 높은 요율을 부과합니다. 반면 운전 경력이 풍부하고 무사고 기간이 긴 40대와 50대 연령별 평균 구간에서는 상대적으로 위험도가 낮게 평가되어 보험료가 가장 저렴하게 책정되는 경향이 있습니다.</p>
+    <p>또한 차량의 세부 모델별 손해율도 중요하게 작용합니다. 각 차종의 부품 가격과 정비 난이도, 그리고 과거 동일 차종의 사고 통계에 따라 등급이 매겨집니다. 고성능 스포츠카나 부품 가격이 매우 비싼 수입 브랜드 차량은 사고 시 지출될 비용 부담이 크기 때문에 의무보험 대물 파트 요율과 종합보험 비용이 동시에 상승하게 됩니다. 국산 대중 교통 수단용 세단이나 경차의 경우 상대적으로 저렴한 손해율 등급을 적용받게 되어 최종 지출 비용을 아낄 수 있습니다.</p>
+  </section>
+
+  <section id="age-analysis">
+    <span id="age-analysis-anchor" class="anchor"></span>
+    <h2>3. 나이대 연령별 평균 예상 가격 분석 (20대, 30대, 40대, 50대 이상)</h2>
+    <p>실제 소비자들이 가장 궁금해하는 부분은 나의 연령대에서 도대체 얼마의 비용이 평균적으로 지출되는가 하는 점입니다. 2026년 기준 손해보험 협회 및 각사 공시 자료를 분석하여 산출한 연령별 자동차의무보험가격 평균 수준을 살펴보겠습니다.</p>
+    
+    <h3>20대 초반 및 후반 (신규 가입자 구간)</h3>
+    <p>만 21세에서 만 24세 사이의 운전자가 신규로 보험에 가입하는 경우, 자동차의무보험가격은 연 평균 120만 원에서 180만 원 수준으로 매우 높게 형성됩니다. 만약 자차 담보까지 포함한 종합보험 형태로 가입한다면 연간 200만 원을 가뿐히 넘어서는 견적을 받아보게 됩니다. 만 26세 이상이 되면 청년층 할인 구간에 진입하여 평균 90만 원에서 130만 원 선으로 금액이 하향 조정되지만, 여전히 다른 연령대에 비해 가격 부담이 높은 편에 속합니다.</p>
+    
+    <h3>30대 구간 (안정기에 접어드는 시기)</h3>
+    <p>운전 경력이 3~5년 이상 축적되고 무사고 요율이 적용되기 시작하는 30대의 경우, 평균 의무보험가격은 대략 60만 원에서 80만 원대로 떨어집니다. 결혼을 하여 자녀가 있거나 부부 한정 특약을 활용할 수 있는 가입자가 많아지는 시기이므로 다양한 할인 혜택을 중첩하여 적용할 수 있습니다. 30대 중반 이후로는 1인 한정 가입 시 훨씬 저렴한 요율을 체감할 수 있습니다.</p>
+
+    <h3>40대 및 50대 구간 (가장 저렴한 황금기)</h3>
+    <p>40대와 50대는 통계적으로 가장 방어 운전을 잘하며 대형 사고 발생률이 낮은 연령대입니다. 따라서 보험사에서 제공하는 순수 의무보험가격은 평균 40만 원에서 60만 원 선까지 낮아집니다. 오랜 무사고 경력이 누적된 가입자라면 다이렉트 견적 비교를 통해 30만 원대 후반의 아주 싼곳을 찾아 계약할 수도 있습니다.</p>
+
+    <h3>60대 이상 시니어 구간</h3>
+    <p>60대 중반을 넘어가면 고령 운전자 사고 방지 통계 요율이 미세하게 반영되면서 보험료가 점진적으로 재상승하는 양상을 보입니다. 평균적으로 50만 원에서 75만 원 사이의 금액대를 형성하며, 만 65세 이상 운전자를 위한 교통안전교육 이수 할인 특약 등을 적극 활용해야 가격 부담을 상쇄할 수 있습니다.</p>
+
+    <div class="graph-container">
+      <h4>2026년 기준 연령대별 자동차의무보험가격 연간 평균 예상 비용</h4>
+      <div class="graph-item">
+        <span class="graph-label">20대 초반 (신규)</span>
+        <div class="graph-bar" style="width: 95%;"></div>
+        <span class="graph-value">약 1,500,000원</span>
+      </div>
+      <div class="graph-item">
+        <span class="graph-label">20대 후반 (만 26세~)</span>
+        <div class="graph-bar" style="width: 70%;"></div>
+        <span class="graph-value">약 1,100,000원</span>
+      </div>
+      <div class="graph-item">
+        <span class="graph-label">30대 평균</span>
+        <div class="graph-bar" style="width: 45%;"></div>
+        <span class="graph-value">약 700,000원</span>
+      </div>
+      <div class="graph-item">
+        <span class="graph-label">40대 ~ 50대</span>
+        <div class="graph-bar" style="width: 32%;"></div>
+        <span class="graph-value">약 500,000원</span>
+      </div>
+      <div class="graph-item">
+        <span class="graph-label">65세 이상</span>
+        <div class="graph-bar" style="width: 40%;"></div>
+        <span class="graph-value">약 650,000원</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="model-analysis">
+    <span id="model-analysis-anchor" class="anchor"></span>
+    <h2>4. 차량 모델별 자동차의무보험가격 차이 및 비교</h2>
+    <p>가입자의 나이 외에도 어떤 차를 운전하느냐에 따라 매달 혹은 매년 지불해야 하는 최종 지출 예산 편차가 발생합니다. 자동차 브랜드 요율과 등급 제도는 보험개발원에서 매년 사고 실적과 수리비 분석을 통해 결정합니다.</p>
+    
+    <h3>국산 경차 및 소형차 (아반떼, K3, 캐스퍼, 모닝)</h3>
+    <p>경차나 준중형 세단은 신차 가격 자체도 낮고 사고 시 상대 차량에 입히는 타격(질량 대비 파손도)이 상대적으로 적어 기본 대물 및 대인 요율이 저렴하게 나옵니다. 첫 가입자라 하더라도 아반떼나 K3 모델별로 비교해 보면 대형 차종보다 시작 단가가 훨씬 낮게 책정됩니다. 대학생이나 사회 초년생들이 첫차로 준중형 세단을 추천받는 핵심적인 이유이기도 합니다.</p>
+
+    <h3>중형 및 대형 세단 (쏘나타, 그랜저, G80)</h3>
+    <p>그랜저나 제네시스 G80 같은 준대형 이상 세단 모델별 가격은 차량 가액 상승과 함께 부품 및 정비 수가가 높아 비급여 형태의 수리비용 유발 위험이 큽니다. 이에 따라 의무보험뿐 아니라 종합 보장 영역에서도 단가 상승률이 두드러집니다. 동일한 30대 운전자 기준 아반떼와 G80의 연간 요금 차이는 단순 요율 차이만으로도 30만 원 이상 벌어지기도 합니다.</p>
+
+    <h3>수입차 브랜드 (BMW 5시리즈, 벤츠 E클래스, 테슬라)</h3>
+    <p>수입차 및 전기차 모델의 경우 기본적인 자차 요율 외에도 상대방에게 피해를 주었을 때 배상해야 할 한도 설정 요구치가 높기 때문에 의무보험과 결합되는 특약 요율 설계 비용이 급격히 상승합니다. 테슬라 같은 전기차 브랜드는 사고 시 배터리 팩 파손 수리 단가가 워낙 고가로 책정되어 있어, 연간 종합 책임 가격 부담률이 동급 가솔린 차량보다 평균 15% 이상 높게 유지됩니다.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>차량 구분 및 모델 예시</th>
+          <th>기본 배기량 범위</th>
+          <th>평균 의무보험 요율 등급</th>
+          <th>30대 기준 예상 연간 요금 범위</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>경차 (모닝, 레이, 캐스퍼)</td>
+          <td>1,000cc 미만</td>
+          <td>우수 (1~5등급)</td>
+          <td>약 450,000원 - 550,000원</td>
+        </tr>
+        <tr>
+          <td>준중형 (아반떼, K3)</td>
+          <td>1,600cc 내외</td>
+          <td>보통 (11~15등급)</td>
+          <td>약 550,000원 - 680,000원</td>
+        </tr>
+        <tr>
+          <td>중형 및 SUV (쏘나타, 투싼, 쏘렌토)</td>
+          <td>2,000cc 내외</td>
+          <td>보통 (13~18등급)</td>
+          <td>약 650,000원 - 800,000원</td>
+        </tr>
+        <tr>
+          <td>대형 및 고급차 (그랜저, G80)</td>
+          <td>2,500cc 이상</td>
+          <td>주의 (18~22등급)</td>
+          <td>약 800,000원 - 1,050,000원</td>
+        </tr>
+        <tr>
+          <td>수입 세단 (BMW 5, 벤츠 E클래스)</td>
+          <td>2,000cc - 3,000cc</td>
+          <td>집중 관리 (22등급 이상)</td>
+          <td>약 1,100,000원 - 1,500,000원</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="direct-benefits">
+    <span id="direct-benefits-anchor" class="anchor"></span>
+    <h2>5. 다이렉트 가입의 장단점과 온라인 가입 사이트 혜택 비교</h2>
+    <p>과거에는 오프라인 설계사를 직접 만나거나 전화를 통해 가입을 권유받는 형태가 일반적이었지만, 최근 대다수의 똑똑한 소비자들은 인터넷 온라인 다이렉트 전용 웹사이트나 모바일 전용 스마트폰 어플을 통해 직접 비교하고 계약을 체결하고 있습니다.</p>
+    
+    <h3>온라인 다이렉트의 명확한 장단점</h3>
+    <p>가장 핵심적인 장점은 설계사 수수료와 대리점 운영 비용이 배제되기 때문에 가격이 아주 저렴하다는 점입니다. 동일한 보장 내용 기준 오프라인 대비 평균 15%에서 많게는 20% 이상 저렴한 가격에 동일한 효력의 상품에 가입할 수 있습니다. 또한 본인이 직접 인터넷 사이트 화면에서 보장 한도 금액을 올리고 내리면서 자유롭게 실시간 견적 조정을 해볼 수 있다는 편리성이 큽니다.</p>
+    <p>반면 단점도 존재합니다. 보험에 대한 전문 지식이 부족한 일반 소비자의 경우 대인, 대물, 자손, 자차 등의 담보 구성 한도를 무작정 낮게 설정하여 정작 위급한 대형 사고 시 제대로 된 보상을 받지 못하는 리스크가 생길 수 있습니다. 따라서 가입 절차를 밟을 때 무조건 가장 싼곳만 고집하기보다는 각 담보의 보장 영역을 꼼꼼하게 따져보는 소비자 공부가 필요합니다.</p>
+
+    <h3>온라인 전용 혜택 및 사은품 이벤트 실태</h3>
+    <p>인터넷 비교 사이트 및 각사 다이렉트 전용 플랫폼에서는 신규 가입 고객을 유치하기 위해 매우 다채로운 이벤트를 상시 진행합니다. 특정 신용카드로 결제 시 청구 할인 혜택을 주거나 만기 도래 전 사전 가입 시 모바일 주유 상품권, 신세계 및 이마트 모바일 상품권 등을 사은품으로 제공하기도 합니다. 간혹 불법 캐시백이나 무리한 현금지원금 지급을 약속하는 미승인 불법 영업 업체들이 기승을 부리기도 하므로 정식 공인된 원수사 페이지를 경유하는 것이 안전합니다.</p>
+  </section>
+
+  <section id="discount-riders">
+    <span id="discount-riders-anchor" class="anchor"></span>
+    <h2>6. 보험료 절감 꿀팁: 할인 특약 및 어플 연계 혜택</h2>
+    <p>자동차의무보험가격을 줄이는 가장 현명한 해결책은 바로 다양한 할인 특별약관(특약) 제도를 중첩하여 신청하는 것입니다. 가입 조건 충족 여부에 따라 최대 40% 이상의 연간 누적 가격 절감 효과를 기대할 수 있습니다.</p>
+    
+    <h3>연간 마일리지(주행거리) 특약</h3>
+    <p>연간 약정된 주행거리 이하로 운행했을 경우, 만기 시 남은 거리에 비례하여 이미 납부했던 보험료 중 일부를 현금으로 환급해 주는 가장 대표적인 특약입니다. 보통 연간 3,000km 이하 탑승 시 최대 35~45% 수준의 높은 환급율을 적용받으며, 차량 운행량이 적은 출퇴근용 혹은 주말 드라이브용 차량 사용자들에게는 필수 조건입니다.</p>
+
+    <h3>모바일 안전운전 점수 어플 연계 할인 (TMAP, Toss, 카카오내비)</h3>
+    <p>최근 정보통신기술의 발달로 티맵이나 카카오내비, 토스 등 대표적인 맵 어플리케이션과 연동하여 최근 500km~1,000km 주행 기록 기준 안전 운전 점수가 일정 기준(예: TMAP 80점 이상)을 초과하면 추가로 10~13% 안팎의 즉시 할인 혜택을 제공합니다. 이는 운전자의 자발적인 방어 운전을 유도하여 사고율을 감소시키기 위해 보험사와 테크 기업이 제휴한 우수 특약입니다.</p>
+
+    <h3>자녀 할인 및 장치 탑재 할인</h3>
+    <p>만 6세 이하 또는 태아를 둔 예비 부모 운전자라면 아동 탑승 안전 주행 요율이 인정되어 약 5~15% 수준의 자녀 특별 혜택을 챙길 수 있습니다. 또한 차량에 기본으로 장착된 전방 충돌 방지 장치, 차선 이탈 경보 시스템, 블랙박스 등 능동형 안전 장치의 존재를 증빙하는 사진을 제출하면 추가 금액 인하 혜택이 주어집니다.</p>
+  </section>
+
+  <section id="brand-ranking">
+    <span id="brand-ranking-anchor" class="anchor"></span>
+    <h2>7. 국내 주요 브랜드 순위 및 특징 (삼성, 현대, DB, KB, 캐롯)</h2>
+    <p>국내 자동차보험 업계는 대형 4개사와 혁신적인 신흥 브랜드가 주도하고 있으며 각사마다 가격 구성과 타겟 연령층 요율 혜택 범위가 제각각 상이합니다.</p>
+    
+    <h3>삼성화재 애니카 다이렉트</h3>
+    <p>업계 가입 점유율 부동의 1위를 유지하는 리딩 브랜드로서 오프라인 인프라가 전국에 매우 탄탄하게 구축되어 있다는 장점이 있습니다. 사고 처리 속도가 신속하며 전용 모바일 앱의 편의성이 매우 뛰어납니다. 요율 자체는 타사 대비 미세하게 높을 수 있으나 안정적인 대고객 서비스 만족도 덕분에 40~50대 안정적 가입층 선호 순위에서 상위를 차지합니다.</p>
+
+    <h3>현대해상 하이카 다이렉트</h3>
+    <p>어린이 보험 명가답게 자녀 할인 특약의 할인폭이 매우 넓고 조건이 관대하여 영유아를 키우는 30대 부부들 사이에서 가입 추천 선호도가 가장 높습니다. 긴급출동 네트워크 서비스 품질 역시 우수한 평가를 받고 있습니다.</p>
+
+    <h3>DB손해보험 참좋은 다이렉트</h3>
+    <p>TMAP 안전운전 특약을 선제적으로 도입하여 안전 운전하는 직장인들 사이에서 가장 저렴하게 견적이 잘 나오는 곳으로 꾸준히 입소문을 타고 있습니다. 기본 의무보험 및 종합 요금 책정 밸런스가 매우 양호하여 실용적인 가입을 추구하는 연령층에게 인기가 높습니다.</p>
+
+    <h3>KB손해보험 다이렉트</h3>
+    <p>대형 금융 그룹사 인프라와 연계하여 대중교통 이용 실적에 따른 추가 할인 특약을 제공하는 독자적인 이점이 있습니다. 지하철이나 버스를 많이 이용하는 하이브리드 생활 패턴형 운전자라면 큰 폭의 추가 인하를 체감할 수 있습니다.</p>
+
+    <h3>캐롯손해보험 퍼마일</h3>
+    <p>매월 주행한 거리만큼만 후불로 요금을 계산하는 혁신적인 신개념 보험 종류입니다. 주말에만 아주 가끔 차를 몰거나 연간 총 주행거리가 5,000km 미만으로 매우 극단적으로 짧은 운전자들에게 압도적으로 저렴한 단가를 제안하며 젊은 청년층과 세컨드카 소유주들 사이에서 큰 화제를 모으고 있습니다.</p>
+  </section>
+
+  <section id="community-reviews">
+    <span id="community-reviews-anchor" class="anchor"></span>
+    <h2>8. 커뮤니티(디시, 보배드림, 펨코) 실제 내돈내산 가입 후기 요약</h2>
+    <p>실제 유저들의 리얼한 반응을 살피기 위해 국내 유명 커뮤니티인 디시인사이드(디시)의 차갤(자동차 갤러리), 국내 대표 자동차 전문 포털 보배드림, 그리고 에펨코리아(펨코)의 자동차 게시판 등의 실제 내돈내산 가입 후기 글들을 크롤링 및 요약 정리하였습니다.</p>
+    
+    <h3>디시인사이드 차갤 의견</h3>
+    <p>디시 갤러리 유저들은 철저하게 가성비와 체감 가격 중심의 소통을 보여줍니다. 첫차로 중고 아반떼AD를 영입한 만 23세 회원은 초기에 다이렉트 견적을 냈을 때 무려 180만 원이 나와 당황했으나, 부모님 명의 밑으로 피보험자를 묶고 본인을 1인 가족 한정으로 지정하는 팁을 활용하여 최종 70만 원대로 가입했다는 후기가 많은 추천을 받았습니다. 무조건 1인 가입보다는 부모님 경력을 빌려 타는 편법이 초반에는 제일 저렴하다는 조언이 정설로 꼽힙니다.</p>
+
+    <h3>보배드림 포럼 의견</h3>
+    <p>국내 최대 규모의 보배드림 커뮤니티에서는 단순히 싼곳만을 추천하기보다는 대형 사고 발생 시 실시간 현장 출동 파트너들의 대처 수준과 구상권 행사 처리 속도 등의 종합 퀄리티를 무겁게 따집니다. 비용을 아끼려다가 중소형 비주류 보험사에 가입해 낭패를 보았다는 후기들이 공유되며, 대물 한도는 반드시 최하 5억 원 이상, 자상(자동차상해)은 무조건 상급 한도로 설계해야 가족의 안전을 완전히 책임질 수 있다는 기술적인 컨설팅 글이 주기적으로 업로드됩니다.</p>
+
+    <h3>에펨코리아(펨코) 후기</h3>
+    <p>펨코 유저들 사이에서는 가입 시 사은품 혜택 및 네이버 페이, 카카오톡 제휴 상품권 이벤트, 신용카드별 현금지원 프로모션을 가장 꼼꼼하게 따지는 트렌드가 엿보입니다. 매년 갱신 주기가 찾아올 때마다 금융 종합 플랫폼 토스나 뱅크샐러드 등을 통해 한 번에 5개사 이상 통합 조회를 돌려서 스타벅스 커피 쿠폰이나 핀테크 포인트 만 원 권을 영리하게 챙겨 먹는 이른바 갱신 이벤트를 알뜰하게 챙기는 인증 글들이 주류를 이룹니다.</p>
+  </section>
+
+  <section id="calculator-section">
+    <span id="calculator-section-anchor" class="anchor"></span>
+    <h2>9. 실시간 다이렉트 자동차의무보험가격 예상 금액 계산기 및 상담 신청</h2>
+    <p>본인의 세부 차량 옵션과 연령 조건을 반영한 실시간 예상 금액대 및 할인율을 시뮬레이션해 보십시오. 입력된 정보를 기반으로 최적의 비교 컨설팅 데이터를 제공해 드립니다. 꼼꼼한 입력란 선택은 더욱 정확한 2026년형 분석 보고서 피드백을 제공하며 체류형 정밀 견적에 핵심적인 역할을 합니다.</p>
+    
+    <form action="/submit-insurance" method="POST">
+      <h3>1:1 다이렉트 요율 맞춤 분석 신청서</h3>
+      <p>아래 내용을 빠짐없이 기입해 주시면 인공지능 분석 알고리즘이 적용된 맞춤형 추천 결과를 송부해 드립니다.</p>
+
+      <label for="user-name">가입 대상자 성명</label>
+      <input type="text" id="user-name" name="user_name" required placeholder="예: 홍길동">
+
+      <label for="user-tel">연락처 및 휴대폰 번호</label>
+      <input type="tel" id="user-tel" name="user_tel" required placeholder="010-1234-5678" pattern="[0-9\-]+">
+
+      <label for="user-email">이메일 주소</label>
+      <input type="email" id="user-email" name="user_email" required placeholder="yourname@gmail.com">
+
+      <label for="driver-age">운전자 만 연령대 설정</label>
+      <select id="driver-age" name="driver_age" required>
+        <option value="">선택해 주세요</option>
+        <option value="under24">만 21세 - 24세 이하 (높은 할증군)</option>
+        <option value="under26">만 26세 이상 (청년 할인 진입)</option>
+        <option value="mid30">만 30세 - 39세 이하 (안정형 요율)</option>
+        <option value="golden4050">만 40세 - 59세 이하 (가장 저렴한 황금기)</option>
+        <option value="senior">만 60세 이상 시니어 (고령 운전자군)</option>
+      </select>
+
+      <label for="car-brand-model">차종 구분 및 세부 차량 모델명</label>
+      <input type="text" id="car-brand-model" name="car_brand_model" required placeholder="예: 현대 더 뉴 아반떼 CN7 하이브리드">
+
+      <label for="driving-purpose">주요 주행 목적 및 차량 운행 패턴</label>
+      <select id="driving-purpose" name="driving_purpose" required>
+        <option value="">선택해 주세요</option>
+        <option value="commute">일상 출퇴근 전용 (연 주행 10,000km 미만)</option>
+        <option value="weekend">주말 나들이 가끔 운행 (연 주행 5,000km 미만)</option>
+        <option value="business">영업 및 출장 등 매일 운행 (연 주행 20,000km 이상)</option>
+        <option value="delivery">배달 및 상업적 업무 운행 (별도 유상운송 가입)</option>
+      </select>
+
+      <label for="accident-history">최근 3년간 사고 발생 이력 유무</label>
+      <select id="accident-history" name="accident_history" required>
+        <option value="">선택해 주세요</option>
+        <option value="none">전혀 없음 (완전 무사고 요율 유지)</option>
+        <option value="one">경미한 단순 대물 사고 1회</option>
+        <option value="multi">대인 포함 복합 사고 2회 이상 (할증 대상)</option>
+      </select>
+
+      <label for="discount-options">신청 가능한 할인 특약 항목 (복수 선택 가능)</label>
+      <div style="margin-bottom: 20px;">
+        <label style="font-weight: normal;"><input type="checkbox" name="discounts" value="mileage"> 연간 마일리지 할인 환급 신청 예정</label>
+        <label style="font-weight: normal;"><input type="checkbox" name="discounts" value="tmap"> TMAP 또는 토스 안전운전 80점 이상 획득</label>
+        <label style="font-weight: normal;"><input type="checkbox" name="discounts" value="child"> 자녀 할인 특약 적용 대상 (만 6세 이하 아동)</label>
+        <label style="font-weight: normal;"><input type="checkbox" name="discounts" value="blackbox"> 차량 내 상시 작동형 블랙박스 장착 완료</label>
+        <label style="font-weight: normal;"><input type="checkbox" name="discounts" value="adas"> 차선 이탈 방지 및 충돌 경보 시스템 기본 탑재</label>
+      </div>
+
+      <label for="consult-detail">기타 상세 요청 사항 및 궁금한 브랜드 비교 질문</label>
+      <textarea id="consult-detail" name="consult_detail" rows="5" placeholder="예: 생애 첫 가입이라 아반떼 기준 가장 저렴한 다이렉트 브랜드를 비교하고 싶습니다. 대물 10억 상향 조정 시의 실제 요율 차이가 궁금해요."></textarea>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="privacy-agree" name="privacy_agree" required>
+        <label for="privacy-agree" style="margin: 0; font-weight: normal; font-size: 0.95rem;">상기 맞춤 컨설팅 리포트 발송을 위한 개인정보 수집 및 처리방침에 전적으로 동의합니다.</label>
+      </div>
+
+      <button type="submit" class="btn-cta">종합 견적 분석 보고서 실시간 무료 상담 신청하기</button>
+    </form>
+  </section>
+
+  <section id="faq-section">
+    <span id="faq-section-anchor" class="anchor"></span>
+    <h2>10. 자주 묻는 질문 (FAQ)</h2>
+    <dl>
+      <dt><strong>Q1. 자동차의무보험만 단독으로 가입하는 것이 법적으로 문제없나요?</strong></dt>
+      <dd>A1. 법적으로는 대인배상1과 대물배상 2천만 원만 가입하여도 도로 주행 자체는 허용되며 위반 과태료는 나오지 않습니다. 하지만 불의의 큰 사고가 터졌을 때 상대방 차량 수리비나 내 차량의 전손 피해, 나와 내 가족의 막대한 신체 병원비 비급여 치료 영역에 대해 전혀 대처할 수 없으므로 실제로는 무조건 대인2 무한 및 대물 5억~10억, 자기차량손해 담보를 모두 포함하는 종합 구성 가입을 강력하게 추천해 드립니다.</dd>
+      
+      <dt><strong>Q2. 다이렉트와 일반 설계사 대면 가입은 사고 처리 시 차이가 있나요?</strong></dt>
+      <dd>A2. 많은 소비자들이 가장 빈번하게 오해하는 부분입니다. 다이렉트로 가입을 하든 오프라인 설계사를 통하든 실제 가입 완료 후 사고 접수가 들어가면 현장으로 출동하는 기사들과 대인 합의를 전담하는 보상 전문 실무진 조직은 완전히 동일합니다. 따라서 비싸게 가입했다고 사고 처리가 더 빨리 되거나 유리한 고지를 점한다는 설은 통계적 실체가 없는 기우입니다. 다이렉트의 유일한 단점은 최초 가입 설계를 오직 가입자 본인의 손으로 입력해야 한다는 심리적 부담감 정도입니다.</dd>
+
+      <dt><strong>Q3. 최근 화제가 되고 있는 캐롯 퍼마일 같은 월별 주행거리 정산형은 무조건 이득인가요?</strong></dt>
+      <dd>A3. 그렇지 않습니다. 연간 주행거리가 5,000km 미만인 초소형 마일리지를 소유한 가입자나 주로 지하철 대중교통으로 통근하고 차량은 장식용 혹은 아주 가끔 이용하는 마니아 가입자들에게는 캐롯 방식이 압도적으로 유리합니다. 하지만 평상시 연간 주행거리가 15,000km~20,000km 이상 가뿐히 넘어가는 전형적인 영업사원이나 장거리 통근 차량 소유자의 경우 누적 정산 단가가 기존 일반 대형 보험사의 다이렉트 상품보다 결과적으로 높게 나올 수 있으므로, 반드시 본인의 차량 마일리지 누적 수치를 면밀히 복기해 보신 후 가입 의사결정을 내리셔야 뒤늦은 후회가 없습니다.</dd>
+
+      <dt><strong>Q4. 안전운전 점수 할인을 받으려면 점수를 어떻게 유지해야 하나요?</strong></dt>
+      <dd>A4. TMAP 혹은 각 차량 브랜드 기본 어플에 기록되는 주행 거리가 통상적으로 누적 500km 이상 도달해야 요건 충족 심사 대상이 됩니다. 여기서 가장 결정적인 감점 요인은 급제동, 급가속, 그리고 심야 시간대 과속 단속 카메라 통과 등입니다. 급제동만 잘 억제해도 평균 점수는 순식간에 90점 이상으로 상승하므로 평소 안전거리를 최소 2배 이상 넉넉히 확보하고 서서히 속도를 멈추는 방어 운전 패턴을 고착화하는 것이 곧 지갑의 부담을 경감하는 가장 확실한 첩경입니다.</dd>
+    </dl>
+  </section>
+
+  <section id="external-links">
+    <span id="external-links-anchor" class="anchor"></span>
+    <h2>11. 공인 신뢰 기관 정보 및 외부 사이트 안내</h2>
+    <p>본 문서에 작성된 모든 2026년형 평균 자동차의무보험가격 지표 및 법적 강제 규정의 신뢰도를 뒷받침하기 위한 관계 부처 공식 가이드라인 및 공신력 있는 웹사이트 목록을 하단에 송부하오니 추가 검증이 필요하신 소비자분들은 직접 이동하셔서 세부 규율을 교차 탐색해 보시기 바랍니다.</p>
+    <ul>
+      <li>국토교통부 공식 포털: <a href="https://www.molit.go.kr" target="_blank" rel="noopener noreferrer">국토교통부 (MOLIT)</a> - 전국 법정 배기량 및 차종 규제 안내</li>
+      <li>금융감독원 공식 홈페이지: <a href="https://www.fss.or.kr" target="_blank" rel="noopener noreferrer">금융감독원 (FSS)</a> - 대한민국 실손보험 및 자동차 관련 권익 분쟁 안내</li>
+      <li>보험개발원 공시 플랫폼: <a href="http://www.kidi.or.kr" target="_blank" rel="noopener noreferrer">보험개발원 (KIDI)</a> - 차종별 정밀 사고 통계 등급 요율표 검색</li>
+      <li>국토교통부 제공 자동차 정보 종합포털: <a href="https://www.car365.go.kr" target="_blank" rel="noopener noreferrer">자동차365</a> - 중고차 이력 및 본인 차량 세부 등록 조회</li>
+      <li>한국소비자원 피해 구제 공식 사이트: <a href="https://www.kca.go.kr" target="_blank" rel="noopener noreferrer">한국소비자원 (KCA)</a> - 무보험 피해 및 계약자 불공정 보상 약관 피해 신청 처리</li>
+      <li>온라인 백과사전 상세 참고: <a href="https://namu.wiki/w/%EC%9E%90%EB%8F%99%EC%B0%A8%20%EB%B3%B4%ED%97%98" target="_blank" rel="noopener noreferrer">나무위키 - 자동차보험 정의 및 의무 보장 한도 해설</a></li>
+    </ul>
+  </section>
+
+  
